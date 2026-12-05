@@ -1,5 +1,5 @@
-// Example view: shows the data of the "disk" reflex. Copy it to ~/.brief/views/.
-Brief.view({
+// Example view: shows the data of the "disk" reflex. Copy it to ~/.openforeman/views/.
+OpenForeman.view({
   id: 'disk',
   label: 'Disk',
   async render(el, { me, h }) {
@@ -15,13 +15,13 @@ Brief.view({
 
 // On the home page: a number tile and a card, fed by the same reflex. `ui.stats` and `ui.today` in
 // config.json choose which ones show up and in what order, among the core blocks.
-Brief.stat({
+OpenForeman.stat({
   id: 'disk',
   label: 'Free disk',
   go: 'disk', // a click opens the view
   async value({ me }) { const r = await me('disk'); const d = r && r.data; return d ? { n: `${d.freeGb} GB`, sub: `${d.usedPct} % used` } : { n: '—', sub: 'no reading yet' }; },
 });
-Brief.card({
+OpenForeman.card({
   id: 'disk-card',
   label: 'Disk',
   side: true, // narrow right-hand column; without `side`: main column

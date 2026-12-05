@@ -1,7 +1,7 @@
 // An agent's code in a project, without a model (ideas taken from T3 Code, Nov. 2026):
 //   - snapshot of the working copies before and after each launch, to show the diff of THAT launch (or of the whole
 //     conversation) in the Agents view;
-//   - watching of the PRs opened from the Brief: one `gh` call every 5 minutes as long as a PR is followed,
+//   - watching of the PRs opened from OpenForeman: one `gh` call every 5 minutes as long as a PR is followed,
 //     and an alert ("Waiting for your reply" card + notification) when CI fails, a reviewer answers, or the
 //     PR is merged or closed. No model is woken up: it is you who decides to restart the agent.
 // Used by server.js. Data: data/watch.json.

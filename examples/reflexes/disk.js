@@ -1,5 +1,5 @@
 // Example reflex: watches the free disk space, without a model.
-// Copy it to ~/.brief/reflexes/. Alerts only when it drops below the threshold (and not at every run).
+// Copy it to ~/.openforeman/reflexes/. Alerts only when it drops below the threshold (and not at every run).
 module.exports = {
   label: 'Disk',
   every: 30,

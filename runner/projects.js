@@ -1,4 +1,4 @@
-// Projects of the Brief (a "project" here is a body of work: formerly called "chantier" in French).
+// Projects of OpenForeman (a "project" here is a body of work: formerly called "chantier" in French).
 // Vocabulary: a REPOSITORY is the code of an app or a tool (git repo, permanent); a PROJECT is a code goal spanning one or
 // more repositories, on its own branch and in its own working copy (worktree), ending with a PR or a merge; a TASK is a
 // one-off action, which sometimes belongs to a project.

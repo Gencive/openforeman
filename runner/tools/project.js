@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Projects of the Brief. Vocabulary: REPOSITORY = the code (git repo); PROJECT = a code goal across one or more repositories,
+// Projects of OpenForeman. Vocabulary: REPOSITORY = the code (git repo); PROJECT = a code goal across one or more repositories,
 // on its own branch and in its own working copy (worktree); TASK = a one-off action, sometimes attached to a project.
 // Output: JSON.
 //   node tools/project.js repos                       git repositories of the Mac (name, path, GitHub, default branch)
@@ -12,7 +12,7 @@
 //   node tools/project.js match "<text of a task>"    probable project (keywords, no model) or null
 //   node tools/project.js brief <id>                  instructions for an agent working in this project
 //   node tools/project.js push <id>                   pushes its branches; a repository without GitHub first gets a PRIVATE GitHub repository
-//   node tools/project.js link <task> <id|none>       attaches a Brief task to a project (or detaches it)
+//   node tools/project.js link <task> <id|none>       attaches a task to a project (or detaches it)
 // No deletion: a finished project goes to "done", its copies stay until the person removes them.
 'use strict';
 const P = require('../projects');

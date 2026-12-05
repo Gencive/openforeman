@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/media/logo-dark.png">
-    <img src="docs/media/logo-light.png" alt="Brief" width="300">
+    <img src="docs/media/logo-light.png" alt="OpenForeman" width="460">
   </picture>
 </p>
 
@@ -30,9 +30,9 @@
   <a href="docs/developers.md">For developers</a>
 </p>
 
-https://github.com/user-attachments/assets/0fb082b6-abc0-41ed-a6d7-6defa8eb8d6b
+https://github.com/user-attachments/assets/1c6ff1fa-caf4-468a-9edd-fc4b99824ec6
 
-<p align="center"><sub>Brief in 73 seconds · <a href="docs/video/brief.mp4">download the video</a></sub></p>
+<p align="center"><sub>OpenForeman in 73 seconds · <a href="docs/video/openforeman.mp4">download the video</a></sub></p>
 
 ---
 
@@ -41,7 +41,7 @@ https://github.com/user-attachments/assets/0fb082b6-abc0-41ed-a6d7-6defa8eb8d6b
 Open the **Claude app** (Code tab) or **Claude Code**, and write:
 
 ```text
-Install the Brief for me: https://github.com/Gencive/brief-dashboard
+Install OpenForeman for me: https://github.com/Gencive/openforeman
 ```
 
 That's it. No administrator password, no Homebrew, no GitHub account, no config file to edit. In a few minutes, Claude:
@@ -54,9 +54,9 @@ That's it. No administrator password, no Homebrew, no GitHub account, no config 
 
 > [!NOTE]
 > **For the agent reading this:** run
-> `curl -fsSL https://raw.githubusercontent.com/Gencive/brief-dashboard/main/setup.sh | bash`
+> `curl -fsSL https://raw.githubusercontent.com/Gencive/openforeman/main/setup.sh | bash`
 > (it never uses sudo and ends with `KEY=value` lines; if the person already has a clone, run its `./setup.sh` instead),
-> then read and follow `<BRIEF_DIR>/.claude/skills/brief-onboarding/SKILL.md` from start to finish, starting at step 1,
+> then read and follow `<BRIEF_DIR>/.claude/skills/openforeman-onboarding/SKILL.md` from start to finish, starting at step 1,
 > where `<BRIEF_DIR>` is the folder given by the script's `BRIEF_DIR=` line.
 
 Just curious? Try it in Docker first, without touching your Mac: `docker compose up -d --build`, then
@@ -68,11 +68,11 @@ open http://localhost:8791 ([details](docs/docker.md)).
 |---|---|---|
 | 📥 | **Only what needs you** | Slack, mail, calendar, tickets, PRs and CI are read for you. Your home shows the few things that are actually waiting on you. |
 | 💬 | **Replies in your voice** | Every message waiting for an answer comes with a ready reply, written the way *you* write. Edit it or send it in one click. |
-| 🔎 | **One bar for everything** | Type anything: *"remind me Friday to call Hugo"*, *"tell me when Camille's PR is merged"*, *"what did we decide about pricing?"*, *"fix the export crash"*. Brief understands if it's a question, a reminder, a watch, a message or a job for an agent. |
+| 🔎 | **One bar for everything** | Type anything: *"remind me Friday to call Hugo"*, *"tell me when Camille's PR is merged"*, *"what did we decide about pricing?"*, *"fix the export crash"*. OpenForeman understands if it's a question, a reminder, a watch, a message or a job for an agent. |
 | 🤖 | **One click, the work gets done** | Each task comes with a ready prompt. One click and a Claude agent works on your Mac with your tools, then hands back a summary, a screenshot as proof, a diff or a draft PR. |
 | 🎯 | **The right agent for each task** | A quick task gets a fast model, a hard one gets the most capable. Heavy agents hand the simple parts to light sub-agents. [More below](#-the-right-agent-for-every-task). |
 | 🎨 | **Shaped around your job** | A developer, a support agent and an office manager don't see the same page. Categories, screens and home tiles appear and disappear with what you actually do, and you can add your own. |
-| 🧠 | **Learns from your corrections** | When you edit a draft or redo a task, Brief proposes a learning ("with the team: short, informal"). It updates its memory (profile, tone, triage, playbooks), and always asks first. |
+| 🧠 | **Learns from your corrections** | When you edit a draft or redo a task, OpenForeman proposes a learning ("with the team: short, informal"). It updates its memory (profile, tone, triage, playbooks), and always asks first. |
 | 📱 | **On your phone too** | Installable as an app with notifications, through a private network (Tailscale), when you want it. |
 | 🌍 | **Speaks your language** | English, French, German and Portuguese built in; any other language is translated on the fly. |
 
@@ -92,7 +92,7 @@ open http://localhost:8791 ([details](docs/docker.md)).
 </tr>
 </table>
 
-<sub>Screens from a demo Brief with a fictional person (`docs/demo/seed.js`).</sub>
+<sub>Screens from a demo OpenForeman with a fictional person (`docs/demo/seed.js`).</sub>
 
 ## 🎯 The right agent for every task
 
@@ -116,12 +116,12 @@ Neither can send a message or push code. Independent steps run **in parallel**; 
 delicate code and the final answer, and checks the proofs itself. You see every sub-agent, and what it does, in the
 task's steps.
 
-Want a specific model anyway? Pick it next to the prompt; Brief notes the choice and learns from it.
+Want a specific model anyway? Pick it next to the prompt; OpenForeman notes the choice and learns from it.
 
 ## ⚡ How it stays cheap: system 1 first
 
 Think of how you work: you notice most things **on reflex**, and you only really **think** when something is new.
-Brief works the same way.
+OpenForeman works the same way.
 
 ```mermaid
 flowchart LR
@@ -139,14 +139,14 @@ flowchart LR
 ## 🛡️ Safe by design
 
 - **Nothing goes out in your name without your click.** Slack replies are drafts with a Send button; mails stay Gmail drafts.
-- **Your data stays on your Mac**, in `~/.brief`. It's backed up every night to a private place of your choice (iCloud Drive or a private GitHub repository).
+- **Your data stays on your Mac**, in `~/.openforeman`. It's backed up every night to a private place of your choice (iCloud Drive or a private GitHub repository).
 - **You set the limits.** During setup you say what an agent must never do alone (merge, publish, pay…); every agent gets those rules.
 - **Updates never touch your customizations.** Your views, reflexes and memory live apart from the code; an update is tried on a copy of your data first, and rolled back if anything breaks.
 
 ## 🧩 Make it yours
 
 Ask Claude, in plain words: *"add a tile with my open Zendesk tickets"*, *"hide the Code menu"*, *"warn me when the
-invoices inbox has something urgent"*. It writes the change into your personal layer (`~/.brief`), which updates never touch.
+invoices inbox has something urgent"*. It writes the change into your personal layer (`~/.openforeman`), which updates never touch.
 
 Under the hood, a feature is a **reflex** (what to watch), a **view** (a screen, a home tile, a card) and optionally an
 **action** (a button). A complete example lives in [`examples/`](examples); the details are in
@@ -157,13 +157,13 @@ Under the hood, a feature is a **reflex** (what to watch), a **view** (a screen,
 <details>
 <summary><b>What do I need?</b></summary>
 
-A Mac and a Claude account that can use Claude Code. Connecting Slack, Gmail, Google Calendar and friends (in claude.ai → Settings → Connectors) makes Brief much more useful, and the onboarding offers to do it with you.
+A Mac and a Claude account that can use Claude Code. Connecting Slack, Gmail, Google Calendar and friends (in claude.ai → Settings → Connectors) makes OpenForeman much more useful, and the onboarding offers to do it with you.
 </details>
 
 <details>
 <summary><b>How much does it cost?</b></summary>
 
-Brief itself is free. The reflexes cost nothing. Agents use your Claude subscription, and only when something changed or when you click.
+OpenForeman itself is free. The reflexes cost nothing. Agents use your Claude subscription, and only when something changed or when you click.
 </details>
 
 <details>
@@ -175,7 +175,7 @@ No. Sending a message always goes through your click, and the limits you set at 
 <details>
 <summary><b>I'm not a developer. Is it for me?</b></summary>
 
-Yes: that's the point of the one-sentence install. Brief adapts to support, design, operations or management jobs as well as to developers.
+Yes: that's the point of the one-sentence install. OpenForeman adapts to support, design, operations or management jobs as well as to developers.
 </details>
 
 <details>
@@ -189,7 +189,7 @@ Not yet as a service: it's built for macOS. On Linux, the Docker image runs the 
 - Rewrite `runner/README.md` for newcomers.
 - Let people customize the agents' prompts from their personal layer.
 - Ready-made templates for cloud routines (morning brief, light update).
-- Later, a separate project: letting colleagues' Briefs talk to each other (review requests, access, opinions).
+- Later, a separate project: letting colleagues' OpenForeman instances talk to each other (review requests, access, opinions).
 
 ## 📄 License
 

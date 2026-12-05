@@ -4,7 +4,7 @@
   "port": 8790,
   "scopes": [
     { "id": "work", "label": "Work", "hint": "work: product, team, releases" },
-    { "id": "personal", "label": "Personal", "hint": "personal: home, family, purchases, health, this Brief itself" }
+    { "id": "personal", "label": "Personal", "hint": "personal: home, family, purchases, health, this OpenForeman itself" }
   ],
   "slackWorkspace": "",
   "calendarLabel": "Google",

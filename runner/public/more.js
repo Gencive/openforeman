@@ -1,4 +1,4 @@
-// Rest of the Brief page (loaded just before the main script of index.html, whose tools it uses: h, $, api, data…).
+// Rest of OpenForeman page (loaded just before the main script of index.html, whose tools it uses: h, $, api, data…).
 // Contains: an agent's action log and cost, quick capture, global search, the "To reply" view, the actionable agenda,
 // live metrics, the weekly review. Each function is called by index.html, which first checks that it exists.
 'use strict';

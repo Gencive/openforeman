@@ -1,4 +1,4 @@
-// Service worker of the Brief app.
+// Service worker of OpenForeman app.
 // Keeps the page, the manifest and the icons in cache so the app opens even when the Mac does not answer
 // (network first, cache as a fallback). Data (/api/…) never goes through the cache.
 // No access to t() here: the rare fallback strings stay in plain English.
@@ -26,7 +26,7 @@ async function shell(request) {
 // Notifications sent by the Mac (push.js): an agent asks a question, a message is waiting for approval, an agent failed.
 self.addEventListener('push', (e) => {
   let d = {}; try { d = e.data.json(); } catch {}
-  e.waitUntil(self.registration.showNotification(d.title || 'Brief', { body: d.body || '', tag: d.tag || 'brief', renotify: true, icon: '/icons/brief-192.png', data: { url: d.url || '/#agents' } }));
+  e.waitUntil(self.registration.showNotification(d.title || 'OpenForeman', { body: d.body || '', tag: d.tag || 'brief', renotify: true, icon: '/icons/brief-192.png', data: { url: d.url || '/#agents' } }));
 });
 // Tap on the notification: brings the already open app to the Agents view, otherwise opens it there.
 self.addEventListener('notificationclick', (e) => {

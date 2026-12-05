@@ -1,4 +1,4 @@
-// Search in the Brief's data, without a Claude model (system 1): tasks and their notes, agent answers, meeting recaps,
+// Search in OpenForeman's data, without a Claude model (system 1): tasks and their notes, agent answers, meeting recaps,
 // "To reply" messages, the day's brief, projects, features. Two engines, merged by rank (RRF):
 //   - keywords: BM25, accents and case ignored, small stemmer (French endings and plural "s"; "borders" finds "border");
 //   - meaning: sentence vectors computed on the Mac (tools/embed, Apple's NaturalLanguage framework), to find

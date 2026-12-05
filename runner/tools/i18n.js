@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Translation helper (see ../i18n.js).
 //   node runner/tools/i18n.js keys            every English string the code shows, as a JSON array
-//   node runner/tools/i18n.js missing <lang>  strings with no translation yet in <lang> (core + ~/.brief/locales)
+//   node runner/tools/i18n.js missing <lang>  strings with no translation yet in <lang> (core + ~/.openforeman/locales)
 //   node runner/tools/i18n.js check           fails if a shipped language (fr, de, pt) misses a string, drops a {placeholder},
 //                                             or if a t() call cannot be read (template literal with ${…})
 //   node runner/tools/i18n.js ensure          translate now what is missing for the person's language (same as at startup)

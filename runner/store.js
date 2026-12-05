@@ -1,4 +1,4 @@
-// Storage of the Brief's tasks, meetings and features (JSON files in data/).
+// Storage of OpenForeman's tasks, meetings and features (JSON files in data/).
 // Shared by the server and by tools/tasks.js (used by Claude routines).
 'use strict';
 const fs = require('fs');

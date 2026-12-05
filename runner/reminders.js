@@ -2,7 +2,7 @@
 //   Reminder: "remind me Friday to follow up with Hugo", "tomorrow 2pm", "in 2 hours", "every Monday at 9am"
 //     What the person types is parsed in French ("rappelle-moi vendredi de relancer Hugo", "demain 14h", "dans 2 heures",
 //     "tous les lundis a 9h"), English, and the most common German and Portuguese words.
-//     At the due time: a notification on the phone + an urgent task in the Brief; a recurring reminder reschedules itself.
+//     At the due time: a notification on the phone + an urgent task in OpenForeman; a recurring reminder reschedules itself.
 //   PR watch: "tell me when Camille's PR is merged" -> the PR is handed to code.js (CI, review, merge: card and
 //     notification), found with `gh` (author, number or words of the title), without a model.
 //   Reply watch: "let me know when Inès replies" -> checked by the "To reply" collector at every sweep.

@@ -1,13 +1,13 @@
-# Trying the Brief in Docker: `docker compose up -d --build`, then http://localhost:8791
-# (8791 on your machine so as not to clash with a Brief already installed on 8790). Details: docs/docker.md.
+# Trying OpenForeman in Docker: `docker compose up -d --build`, then http://localhost:8791
+# (8791 on your machine so as not to clash with an OpenForeman already installed on 8790). Details: docs/docker.md.
 services:
-  brief:
+  openforeman:
     build: .
     ports: ["127.0.0.1:8791:8790"]
-    volumes: ["brief-home:/home/brief"]   # ~/.brief (data, config, views) and the Claude login outlive the container
+    volumes: ["openforeman-home:/home/openforeman"]   # ~/.openforeman (data, config, views) and the Claude login outlive the container
     restart: unless-stopped
     init: true                           # the server is not process 1: it can be stopped and restarted after an update
     stdin_open: true
     tty: true
 volumes:
-  brief-home:
+  openforeman-home:

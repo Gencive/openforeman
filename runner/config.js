@@ -1,6 +1,6 @@
-// One person's configuration. Everything that belongs to them lives in BRIEF_HOME (~/.brief by default):
+// One person's configuration. Everything that belongs to them lives in BRIEF_HOME (~/.openforeman by default):
 //   config.json        who they are, their language, scopes, collectors, integrations
-//   memory/            profile.md, tone.md, triage.md, playbooks/: what the Brief learns about them
+//   memory/            profile.md, tone.md, triage.md, playbooks/: what OpenForeman learns about them
 //   reflexes/*.js      their system-1 reflexes (monitoring without a model), see reflexes.js
 //   views/*.js         their own views, loaded by the page
 //   locales/<lang>.json  interface translations added for them (a language the core does not ship, or their own wording)
@@ -11,7 +11,9 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const HOME = path.resolve(process.env.BRIEF_HOME || path.join(os.homedir(), '.brief'));
+// ~/.openforeman, or ~/.brief for an install made before the rename (the product was called Brief).
+const legacyHome = path.join(os.homedir(), '.brief'), newHome = path.join(os.homedir(), '.openforeman');
+const HOME = path.resolve(process.env.BRIEF_HOME || (!fs.existsSync(newHome) && fs.existsSync(legacyHome) ? legacyHome : newHome));
 const DATA = path.join(HOME, 'data');
 const MEMORY = path.join(HOME, 'memory');
 const TEMPLATE = path.join(__dirname, 'template');
@@ -19,13 +21,13 @@ const TEMPLATE = path.join(__dirname, 'template');
 const DEFAULTS = {
   user: { name: '', email: '', role: '', company: '', about: '' },
   // Language of the interface and of everything agents write for the person: 'en' (default), 'fr', 'de', 'pt' ship with
-  // the core; any other code (e.g. 'es', 'it', 'ja') is translated on the fly into ~/.brief/locales/<lang>.json (i18n.js).
+  // the core; any other code (e.g. 'es', 'it', 'ja') is translated on the fly into ~/.openforeman/locales/<lang>.json (i18n.js).
   lang: 'en',
   port: 8790,
   // Scopes of a task: the first one is the default.
   scopes: [
     { id: 'work', label: 'Work', hint: 'work: product, team, releases' },
-    { id: 'personal', label: 'Personal', hint: 'personal: home, family, purchases, health, this Brief itself' },
+    { id: 'personal', label: 'Personal', hint: 'personal: home, family, purchases, health, this OpenForeman itself' },
   ],
   slackWorkspace: '',
   // Connected Chrome profiles: [{ label, id, use }]. Empty: the agent asks which one to use.
@@ -41,8 +43,8 @@ const DEFAULTS = {
   update: { enabled: true, branch: 'main', checkMinutes: 60 }, // news from the main repository (update.js)
   // The person's menu: `menu` = entries shown, in order (core ids: today, board, agents, code, android, journal; or the
   // id of one of their views); null = everything. `home` = view opened on arrival.
-  // Home: `stats` = number tiles, in order (core: board, agents, prs, android; or the id of one of their Brief.stat);
-  // `today` = blocks, in order (core: inbox, focus, digest, agenda; or the id of one of their Brief.card).
+  // Home: `stats` = number tiles, in order (core: board, agents, prs, android; or the id of one of their OpenForeman.stat);
+  // `today` = blocks, in order (core: inbox, focus, digest, agenda; or the id of one of their OpenForeman.card).
   // null = the core ones that match their menu, then their own.
   ui: { menu: null, home: 'today', stats: null, today: null },
 };

@@ -1,10 +1,10 @@
-// Language of the Brief. English is the source language: every string shown to the person is written in English in the
+// Language of OpenForeman. English is the source language: every string shown to the person is written in English in the
 // code, wrapped in t('…'), and looked up in a dictionary keyed by that English string.
 //   runner/locales/<lang>.json     dictionaries shipped with the core: fr, de, pt (en needs none)
-//   ~/.brief/locales/<lang>.json   the person's own: a language the core does not ship, or their own wording (wins)
-// `lang` in ~/.brief/config.json picks the language (asked during onboarding, 'en' by default). When strings are missing
+//   ~/.openforeman/locales/<lang>.json   the person's own: a language the core does not ship, or their own wording (wins)
+// `lang` in ~/.openforeman/config.json picks the language (asked during onboarding, 'en' by default). When strings are missing
 // for that language (new language, or new strings after an update), ensure() has them translated once by a small model
-// and stores the result in ~/.brief/locales; until then the page shows English. Nothing is translated at each request.
+// and stores the result in ~/.openforeman/locales; until then the page shows English. Nothing is translated at each request.
 //
 // Server:  const { t, tn } = require('./i18n');  t('Saved');  t('{n} tasks done', { n });  tn(n, '{n} task', '{n} tasks')
 // Page:    same t / tn (injected by pageTag()), plus static HTML: <span data-t>Text</span>, <input data-t-placeholder="Text">
@@ -62,7 +62,7 @@ function keys() {
 const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&');
 const missing = (l = base) => { if (l === 'en') return []; const d = { ...readJSON(path.join(__dirname, 'locales', l + '.json')), ...readJSON(path.join(C.HOME, 'locales', l + '.json')) }; return keys().keys.filter((k) => !d[k]); };
 
-// ---------- on-the-fly translation of what is missing (one small-model call, result kept in ~/.brief/locales) ----------
+// ---------- on-the-fly translation of what is missing (one small-model call, result kept in ~/.openforeman/locales) ----------
 let busy = false;
 async function ensure() {
   if (base === 'en' || busy || process.env.BRIEF_NO_I18N) return { ok: true, added: 0 };

@@ -5,10 +5,10 @@
 //   node backup.js                     back up right now
 //   node backup.js status              last run, remote repository
 //   node backup.js setup <git url>     sets the remote repository (a PRIVATE repository, to be created beforehand)
-//   node backup.js setup --github [name] creates a private GitHub repository with `gh` (default name: brief-data) and sets it
-//   node backup.js setup --icloud       no GitHub account needed: a repository in iCloud Drive (Brief/brief-data.git), synced by macOS
+//   node backup.js setup --github [name] creates a private GitHub repository with `gh` (default name: openforeman-data) and sets it
+//   node backup.js setup --icloud       no GitHub account needed: a repository in iCloud Drive (OpenForeman/openforeman-data.git), synced by macOS
 // Settings in config.json: "backup": { "enabled": true, "hour": 3 }.
-// Getting your data back on another machine: `git clone <url> ~/.brief`, then start the runner.
+// Getting your data back on another machine: `git clone <url> ~/.openforeman`, then start the runner.
 // What is not backed up (BRIEF_HOME/.gitignore, editable): attached files, run transcripts,
 // agents' working folders, search index, notification keys, logs.
 'use strict';
@@ -20,7 +20,7 @@ const { t } = require('./i18n');
 
 const conf = { enabled: true, hour: 3, ...(C.cfg.backup || {}) };
 const STATE = path.join(C.DATA, 'backup.json');
-const IGNORE = `# Brief backup: what does not go into the data repository (heavy, recomputable or secret).
+const IGNORE = `# OpenForeman backup: what does not go into the data repository (heavy, recomputable or secret).
 data/files/
 data/runs/
 data/work/
@@ -65,7 +65,7 @@ async function once() {
     await git('add', '-A');
     const changed = (await git('status', '--porcelain')).split('\n').filter(Boolean).length;
     if (changed) {
-      const id = await git('config', 'user.email').then(() => [], () => ['-c', 'user.name=Brief', '-c', `user.email=${C.email || 'brief@localhost'}`]);
+      const id = await git('config', 'user.email').then(() => [], () => ['-c', 'user.name=OpenForeman', '-c', `user.email=${C.email || 'brief@localhost'}`]);
       await git(...id, 'commit', '-q', '-m', `Backup of ${day} (${changed} file${changed > 1 ? 's' : ''})`);
       out.committed = changed;
     }
@@ -85,7 +85,7 @@ function start(notify = async () => {}) {
     const last = readJSON(STATE, {}); // already done today: nothing; failed: new attempt on the next pass, without notification
     if (now.getHours() < conf.hour || (last.ok && last.day === now.toLocaleDateString('sv-SE'))) return;
     const r = await run(); console.log(`${r.at} backup: ${r.ok ? `${r.committed} file(s)${r.pushed ? ', pushed' : ', local only'}` : 'failed, ' + r.error}`);
-    if (r.alert) notify({ title: t('Brief · backup failed'), body: r.error, tag: 'backup', url: '/#today' }).catch(() => {}); };
+    if (r.alert) notify({ title: t('OpenForeman · backup failed'), body: r.error, tag: 'backup', url: '/#today' }).catch(() => {}); };
   setInterval(tick, 10 * 60000); setTimeout(tick, 30000);
 }
 const status = async () => ({ home: C.HOME, enabled: conf.enabled, hour: conf.hour, remote: fs.existsSync(path.join(C.HOME, '.git')) ? await origin() : '', last: readJSON(STATE, null) });
@@ -94,14 +94,14 @@ async function setup(arg, name) {
   await ensureRepo();
   let url = arg;
   if (arg === '--github') { // private repository, never public
-    const repo = name || 'brief-data';
-    url = (await sh('gh', ['repo', 'create', repo, '--private', '--description', 'Personal data of the Brief (nightly backup)'])).trim().split('\n').pop();
+    const repo = name || 'openforeman-data';
+    url = (await sh('gh', ['repo', 'create', repo, '--private', '--description', 'Personal data of OpenForeman (nightly backup)'])).trim().split('\n').pop();
     if (!/^https:\/\//.test(url)) throw new Error(t('gh did not return the repository address'));
   }
   if (arg === '--icloud') { // a bare repository in iCloud Drive: private to the person's Apple account, nothing to sign up for
     const drive = path.join(require('os').homedir(), 'Library', 'Mobile Documents', 'com~apple~CloudDocs');
     if (!fs.existsSync(drive)) throw new Error(t('iCloud Drive is not turned on on this Mac (System Settings → Apple Account → iCloud → iCloud Drive)'));
-    url = path.join(drive, 'Brief', name || 'brief-data.git');
+    url = path.join(drive, 'OpenForeman', name || 'openforeman-data.git');
     if (!fs.existsSync(path.join(url, 'HEAD'))) { fs.mkdirSync(url, { recursive: true }); await sh('git', ['init', '--bare', '-q', url]); }
   }
   if (!url) throw new Error(t('Repository address missing: node backup.js setup <git url>  |  setup --github [name]  |  setup --icloud'));

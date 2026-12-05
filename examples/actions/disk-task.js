@@ -1,4 +1,4 @@
-// Example action: the server side of a button. Copy it to ~/.brief/actions/.
+// Example action: the server side of a button. Copy it to ~/.openforeman/actions/.
 // Called by the "Disk" card with ctx.act('disk-task') → POST /api/act/disk-task. No model is launched:
 // the action creates a task, and the person decides whether to launch an agent on it.
 module.exports = {

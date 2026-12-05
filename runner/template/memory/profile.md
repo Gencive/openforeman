@@ -1,1 +1,1 @@
-Who I am, what matters to me, what I expect from a deliverable. Filled in at first launch (or by the onboarding skill), in my language; then the Brief completes it from my corrections, with my approval.
+Who I am, what matters to me, what I expect from a deliverable. Filled in at first launch (or by the onboarding skill), in my language; then OpenForeman completes it from my corrections, with my approval.

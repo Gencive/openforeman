@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Update of the Brief code from the main repository, without breaking what the person has adapted.
+// Update of OpenForeman code from the main repository, without breaking what the person has adapted.
 // Three layers (see CLAUDE.md at the root):
 //   1. the core (this repository): shared, updated from the main repository;
-//   2. BRIEF_HOME (~/.brief): everything that belongs to the person, never touched by an update;
+//   2. BRIEF_HOME (~/.openforeman): everything that belongs to the person, never touched by an update;
 //   3. their adaptations of the core: allowed, kept as local commits, and copied every night as a patch into
 //      BRIEF_HOME/core/ (so into their backup repository) to be able to rebuild everything on another machine.
 // No model first: `check` compares with the main repository; `apply` backs up, merges, then tries the server on a copy
@@ -27,7 +27,8 @@ const conf = { enabled: true, branch: 'main', checkMinutes: 60, ...(C.cfg.update
 const UP = `origin/${conf.branch}`;
 const STATE = path.join(C.DATA, 'update.json');
 const CORE = path.join(C.HOME, 'core');
-const LABEL = process.env.BRIEF_LABEL || 'local.brief';
+// The launchd service: local.openforeman, or local.brief for an install made before the rename.
+const LABEL = process.env.BRIEF_LABEL || (['local.openforeman', 'local.brief'].find((l) => { try { return fs.readFileSync(path.join(os.homedir(), 'Library', 'LaunchAgents', l + '.plist'), 'utf8').includes(path.join(__dirname, 'server.js')); } catch { return false; } }) || 'local.openforeman');
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const writeJSON = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f + '.tmp', JSON.stringify(v, null, 1)); fs.renameSync(f + '.tmp', f); };
 const sh = (cmd, args, opts = {}) => new Promise((ok, ko) => execFile(cmd, args, { timeout: 120000, maxBuffer: 64e6, ...opts, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', ...(opts.env || {}) } },
@@ -35,7 +36,7 @@ const sh = (cmd, args, opts = {}) => new Promise((ok, ko) => execFile(cmd, args,
 const git = (...a) => sh('git', ['-C', ROOT, ...a]);
 const lines = (s) => s.split('\n').filter(Boolean);
 const origin = () => git('remote', 'get-url', 'origin').then((s) => s.trim(), () => '');
-const ident = () => git('config', 'user.email').then(() => [], () => ['-c', 'user.name=Brief', '-c', `user.email=${C.email || 'brief@localhost'}`]);
+const ident = () => git('config', 'user.email').then(() => [], () => ['-c', 'user.name=OpenForeman', '-c', `user.email=${C.email || 'brief@localhost'}`]);
 
 // ---------- is there anything new? (no model) ----------
 async function check({ fetch = true } = {}) {
@@ -70,7 +71,7 @@ async function exportCore() {
   put('upstream.json', JSON.stringify({ remote, branch: conf.branch, base }, null, 1) + '\n');
   if (patch.trim()) put('local.patch', patch); else fs.rmSync(path.join(CORE, 'local.patch'), { force: true });
   const notes = path.join(CORE, 'ADAPTATIONS.md');
-  if (!fs.existsSync(notes)) fs.writeFileSync(notes, '# My adaptations of the Brief core\n\nOne line per adaptation: the date, what changed, and above all why. The update agent uses it to\nkeep the intent when the main repository changes the same files.\n');
+  if (!fs.existsSync(notes)) fs.writeFileSync(notes, '# My adaptations of OpenForeman core\n\nOne line per adaptation: the date, what changed, and above all why. The update agent uses it to\nkeep the intent when the main repository changes the same files.\n');
   return { ok: true, base: base.slice(0, 8), patch: patch.trim() ? lines(patch).length : 0 };
 }
 // New machine: the main repository has just been cloned, BRIEF_HOME comes from the backup repository.
@@ -137,7 +138,7 @@ async function doApply() {
 }
 // Instructions for the agent called as a fallback: it knows the person (memory) and their adaptations (ADAPTATIONS.md).
 function agentPrompt(r) {
-  return [`The automatic update of the Brief could not complete on its own (${r.why === 'conflit' ? 'merge conflict' : 'the new version does not start'}). Do it by hand, without breaking anything ${C.name} has adapted.`,
+  return [`The automatic update of OpenForeman could not complete on its own (${r.why === 'conflit' ? 'merge conflict' : 'the new version does not start'}). Do it by hand, without breaking anything ${C.name} has adapted.`,
     `Code repository: ${ROOT} (read its CLAUDE.md first). Data and settings of ${C.name}: ${C.HOME} (do not modify, except a view or a reflex to adapt to the new version).`,
     r.conflicts && r.conflicts.length ? `Conflicting files: ${r.conflicts.join(', ')}.` : '', r.errors ? `Trial errors: ${r.errors.join(' ; ')}` : '',
     `Context to read: ${path.join(C.MEMORY, 'profile.md')} (who the person is), ${path.join(CORE, 'ADAPTATIONS.md')} (why each core adaptation exists), ${path.join(CORE, 'local.patch')} (those adaptations).`,
@@ -162,7 +163,7 @@ async function restart() {
 function start(notify = async () => {}) {
   if (!conf.enabled || process.env.BRIEF_NO_UPDATE) return;
   const tick = async () => { const r = await check().catch(() => null);
-    if (r && r.isNew) notify({ title: t('Brief · update available'), body: r.incoming.slice(0, 3).join(' · ') || tn(r.behind, '{n} new change', '{n} new changes'), tag: 'update', url: '/#today' }).catch(() => {}); };
+    if (r && r.isNew) notify({ title: t('OpenForeman · update available'), body: r.incoming.slice(0, 3).join(' · ') || tn(r.behind, '{n} new change', '{n} new changes'), tag: 'update', url: '/#today' }).catch(() => {}); };
   setInterval(tick, Math.max(10, conf.checkMinutes) * 60000); setTimeout(tick, 45000);
 }
 // What the page shows: nothing as long as there is nothing new.

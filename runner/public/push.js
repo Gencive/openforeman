@@ -1,4 +1,4 @@
-// Notifications of the Brief app: the "Enable notifications" button of the Agents view.
+// Notifications of OpenForeman app: the "Enable notifications" button of the Agents view.
 // Loaded after the page script (served by ../push.js, which also sends the notifications from the Mac).
 (() => {
   const box = document.getElementById('pushBox');
@@ -14,7 +14,7 @@
 
   async function draw() {
     if (!secure) { // over http the browser refuses notifications: offer the https address (set up by install.sh, port 8443)
-      if (!location.hostname.endsWith('.ts.net')) return hint(t('Notifications: open the Brief with its https address (the one of the phone app).'));
+      if (!location.hostname.endsWith('.ts.net')) return hint(t('Notifications: open OpenForeman with its https address (the one of the phone app).'));
       const a = document.createElement('a'); a.className = 'pill outline sm'; a.href = `https://${location.hostname}:8443/#agents`; a.textContent = t('Notifications: switch to https');
       return box.replaceChildren(a); }
     if (!able) return hint(t('Notifications: install the app on the home screen first.'));

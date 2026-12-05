@@ -1,4 +1,4 @@
-// Installable app (phone home screen): manifest, service worker and icons of Brief.
+// Installable app (phone home screen): manifest, service worker and icons of OpenForeman.
 // server.js calls pwa(req, res, url) before its own routes; returns true when the request was served.
 'use strict';
 const fs = require('fs');
@@ -7,7 +7,7 @@ const { t, lang } = require('./i18n');
 const PUBLIC = path.join(__dirname, 'public');
 
 const MANIFEST = {
-  name: 'Brief', short_name: 'Brief', description: t('The morning tasks, with one Claude agent per task'), lang,
+  name: 'OpenForeman', short_name: 'OpenForeman', description: t('The morning tasks, with one Claude agent per task'), lang,
   id: '/', start_url: '/', scope: '/', display: 'standalone', orientation: 'any', background_color: '#F9FAF9', theme_color: '#F9FAF9',
   icons: [192, 512].flatMap((n) => ['any', 'maskable'].map((purpose) => ({ src: `/icons/brief-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose }))),
 };

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Screenshots of the demo Brief (see seed.js) for the README, with the local Chrome.
+// Screenshots of the demo OpenForeman (see seed.js) for the README, with the local Chrome.
 //   NODE_PATH=<puppeteer-core>/node_modules node docs/demo/shoot.cjs [http://127.0.0.1:8799]
 'use strict';
 const path = require('path');

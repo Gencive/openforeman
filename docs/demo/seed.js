@@ -94,4 +94,4 @@ w(path.join(D, 'inbox.json'), { ok: true, at: ago(12), data: { notes: '', items:
   { id: 'gmail:3', source: 'gmail', from: 'Priya Shah (Contoso)', when: ago(180), subject: 'Agenda for our call', urgent: false,
     excerpt: 'Wants to add the SSO question to this afternoon\'s agenda.', url: '', thread_id: '3',
     proposed: 'Hi Priya,\n\nSure, let\'s add SSO. I\'ll bring the timeline.\n\nSee you at 4:30,\nSam' }] } });
-console.log('Demo Brief ready in ' + HOME);
+console.log('Demo OpenForeman ready in ' + HOME);

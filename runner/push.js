@@ -1,4 +1,4 @@
-// Notifications of the Brief app (Web Push, no dependency): alerts the phone or the browser when an agent
+// Notifications of OpenForeman app (Web Push, no dependency): alerts the phone or the browser when an agent
 // needs your attention (it asks a question, a Slack message is waiting for approval, it failed).
 // The text is encrypted for the device before it leaves: the Google or Apple relay cannot read it.
 // data/push.json: the server's key pair and the subscribed devices ("Enable notifications" button).
@@ -67,7 +67,7 @@ async function sendOne(sub, payload) {
 // n: { title, body, tag, url }. Returns { sent, total }. A device that no longer exists (404, 410) is removed from the list.
 async function notify(n) {
   const c = load(), total = c.subs.length; if (!total) return { sent: 0, total: 0 };
-  const payload = JSON.stringify({ title: cut(n.title, 80) || 'Brief', body: cut(n.body, 300), tag: n.tag || 'brief', url: n.url || '/#agents' });
+  const payload = JSON.stringify({ title: cut(n.title, 80) || 'OpenForeman', body: cut(n.body, 300), tag: n.tag || 'brief', url: n.url || '/#agents' });
   let sent = 0; const dead = [];
   await Promise.all(c.subs.map(async (s) => {
     try { const st = await sendOne(s, payload);
@@ -114,7 +114,7 @@ async function http(req, res, url) {
     if (p === '/api/push/key' && req.method === 'GET') reply(res, 200, { key: load().publicKey, devices: load().subs.length });
     else if (p === '/api/push/subscribe' && req.method === 'POST') { subscribe(await readBody(req), req.headers['user-agent']); reply(res, 200, { ok: true }); }
     else if (p === '/api/push/unsubscribe' && req.method === 'POST') { unsubscribe((await readBody(req)).endpoint); reply(res, 200, { ok: true }); }
-    else if (p === '/api/push/test' && req.method === 'POST') reply(res, 200, await notify({ title: 'Brief', body: t('Notifications are working.'), tag: 'test' }));
+    else if (p === '/api/push/test' && req.method === 'POST') reply(res, 200, await notify({ title: 'OpenForeman', body: t('Notifications are working.'), tag: 'test' }));
     else reply(res, 404, { error: t('Not found') });
   } catch (e) { reply(res, 400, { error: e.message }); }
   return true;

@@ -1,6 +1,6 @@
 // Routing of the "Request" bar. System 1 first: explicit prefixes, then rules on the shape of the sentence.
 // The small model (Haiku) only decides when the rules hesitate; and a "not that?" on the page changes the mode.
-// The rules parse what the person TYPES: French (the original language of the Brief), English, and the most common German
+// The rules parse what the person TYPES: French (the original language of OpenForeman), English, and the most common German
 // and Portuguese words for some modes. Input is folded first (lowercase, no accents), so the patterns below are unaccented.
 //
 // Modes, in the order the rules try them:

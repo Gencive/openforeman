@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Brief</title>
+<title>OpenForeman</title>
 <meta name="theme-color" content="#F9FAF9">
 <script>
 /* Theme before the first paint (no flash). The choice is kept on the device: auto (follows the system), light or dark. */
@@ -26,8 +26,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Brief">
-<meta name="application-name" content="Brief">
+<meta name="apple-mobile-web-app-title" content="OpenForeman">
+<meta name="application-name" content="OpenForeman">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -600,7 +600,7 @@ body.annot-open{overflow:hidden}
 <body>
 <div class="shell">
   <aside class="side">
-    <div class="logo"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#1C6B3E" stroke-width="4"/><circle cx="18" cy="18" r="7" fill="none" stroke="#5DBB86" stroke-width="4"/></svg>Brief</div>
+    <div class="logo"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#1C6B3E" stroke-width="4"/><circle cx="18" cy="18" r="7" fill="none" stroke="#5DBB86" stroke-width="4"/></svg>OpenForeman</div>
     <div class="navh" data-t>MENU</div>
     <nav class="nav" id="nav">
       <a data-view="today"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><span data-t>Today</span><span class="badge" id="navInbox" hidden title="Messages to reply to" data-t-title="Messages to reply to">0</span></a>
@@ -622,7 +622,7 @@ body.annot-open{overflow:hidden}
   <main class="main">
     <div class="top">
       <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Request: question, task, reminder…" data-t-placeholder="Request: question, task, reminder…" autocomplete="off" enterkeyhint="send"><span class="kbd">⌘ F</span></label>
-      <div class="me"><div class="avatar">?</div><div><b>My Brief</b><span></span></div></div>
+      <div class="me"><div class="avatar">?</div><div><b>My OpenForeman</b><span></span></div></div>
     </div>
 
     <section class="content">
@@ -653,7 +653,7 @@ body.annot-open{overflow:hidden}
             <div class="cardh"><h2 data-t>What's waiting for you</h2>
               <div class="right" id="filters"><button class="chip on" data-f="all" data-t>All</button><button class="chip" data-f="work" data-t>Work</button><button class="chip" data-f="personal" data-t>Personal</button></div>
             </div>
-            <form class="capture" id="capture"><input id="captureInput" placeholder="A question, a task or &quot;implement…&quot;: press Enter and the Brief decides" data-t-placeholder="A question, a task or &quot;implement…&quot;: press Enter and the Brief decides" autocomplete="off"><button class="pill primary sm" id="captureBtn" data-t>Add</button></form>
+            <form class="capture" id="capture"><input id="captureInput" placeholder="A question, a task or &quot;implement…&quot;: press Enter and OpenForeman decides" data-t-placeholder="A question, a task or &quot;implement…&quot;: press Enter and OpenForeman decides" autocomplete="off"><button class="pill primary sm" id="captureBtn" data-t>Add</button></form>
             <div id="tasks"></div>
           </div>
           </div>
@@ -721,7 +721,7 @@ body.annot-open{overflow:hidden}
 
       <!-- ===== Learnings (memory.js): what the system understood from your corrections, to be approved. Rendered by renderLearn in more.js ===== -->
       <div class="view" id="v-learn" hidden>
-        <div class="head" style="margin-bottom:16px"><div><h1 data-t>Learnings</h1><p data-t>The Brief notes your corrections (edited messages, rewritten prompts, follow-ups given to agents). Every evening, it proposes what it understood from them. Nothing changes without your approval.</p></div><div class="actions"><button class="pill outline" id="learnReflect" data-t>Reflect now</button></div></div>
+        <div class="head" style="margin-bottom:16px"><div><h1 data-t>Learnings</h1><p data-t>OpenForeman notes your corrections (edited messages, rewritten prompts, follow-ups given to agents). Every evening, it proposes what it understood from them. Nothing changes without your approval.</p></div><div class="actions"><button class="pill outline" id="learnReflect" data-t>Reflect now</button></div></div>
         <div id="learnBody"></div>
       </div>
 
@@ -767,7 +767,7 @@ const DEF_SCOPE = CFG.defaultScope;
   document.getElementById('filters').innerHTML = `<button class="chip on" data-f="all">${esc(t('All'))}</button>` + CFG.scopes.map((s) => `<button class="chip" data-f="${esc(s.id)}">${esc(s.label)}</button>`).join('');
   document.getElementById('scopeSeg').innerHTML = `<button class="on" data-s="all">${esc(t('All'))}</button>` + CFG.scopes.map((s) => `<button data-s="${esc(s.id)}">${esc(s.label)}</button>`).join('');
   const u = CFG.user || {}, me = document.querySelector('.me');
-  if (me) { me.querySelector('.avatar').textContent = (u.name || '?').split(/[\s-]+/).map((w) => w[0] || '').join('').slice(0, 2).toUpperCase(); me.querySelector('b').textContent = u.name || t('My Brief'); me.querySelector('span').textContent = [u.role, u.company].filter(Boolean).join(' · '); }
+  if (me) { me.querySelector('.avatar').textContent = (u.name || '?').split(/[\s-]+/).map((w) => w[0] || '').join('').slice(0, 2).toUpperCase(); me.querySelector('b').textContent = u.name || t('My OpenForeman'); me.querySelector('span').textContent = [u.role, u.company].filter(Boolean).join(' · '); }
   if (!CFG.maison) { const m = document.getElementById('maisonLink'); if (m) m.closest('nav').previousElementSibling.style.display = m.closest('nav').style.display = 'none'; }
   if (!CFG.android) document.querySelectorAll('[data-view="android"], [data-go="android"]').forEach((n) => { n.style.display = 'none'; });
   else { const t = document.querySelector('#v-android h1'); if (t) t.textContent = CFG.android; document.querySelectorAll('[data-view="android"]').forEach((n) => { for (const c of n.childNodes) if (c.nodeType === 3 && c.textContent.trim()) c.textContent = CFG.android; }); }
@@ -822,8 +822,8 @@ function render() {
 // Menu (redesign of 25 Nov 2026): 6 entries. "Code" = Projects + PRs, "Journal" = Week + Meetings (sub-tabs).
 // "To reply" and "Brief of the day" live on the home page; their former addresses (#inbox, #digest) lead there.
 const GROUPS = { today: ['today'], board: ['board'], agents: ['agents', 'learn'], code: ['projects', 'prs'], android: ['android'], journal: ['week', 'meetings'] };
-// Personal views (BRIEF_HOME/views/*.js): each one calls Brief.view({ id, label, icon, render(el, ctx) }).
-// ctx.data = the Brief's data, ctx.me(name) = data of a reflex (GET /api/me/<name>), ctx.h = element factory.
+// Personal views (BRIEF_HOME/views/*.js): each one calls OpenForeman.view({ id, label, icon, render(el, ctx) }) (Brief.view, its old name, still works).
+// ctx.data = OpenForeman's data, ctx.me(name) = data of a reflex (GET /api/me/<name>), ctx.h = element factory.
 const USER_VIEWS = (window.BriefViews || []).filter((v) => v && /^[a-z0-9][a-z0-9_-]{0,40}$/i.test(v.id) && typeof v.render === 'function' && !GROUPS[v.id]);
 for (const v of USER_VIEWS) {
   GROUPS[v.id] = [v.id];
@@ -838,7 +838,7 @@ if (CFG.ui && Array.isArray(CFG.ui.menu) && CFG.ui.menu.length) { const nav = do
   for (const id of keep) { const a = nav.querySelector(`[data-view="${id}"]`); if (a) nav.appendChild(a); } }
 const HOME_VIEW = CFG.ui && GROUPS[CFG.ui.home] ? CFG.ui.home : 'today';
 // ---------- Home page composed for the person ----------
-// Their tiles (Brief.stat({ id, label, go, value(ctx) → { n, sub } })) and their cards (Brief.card({ id, label, side,
+// Their tiles (OpenForeman.stat({ id, label, go, value(ctx) → { n, sub } })) and their cards (OpenForeman.card({ id, label, side,
 // render(el, ctx) })) come from BRIEF_HOME/views/*.js. config.json → ui.stats and ui.today pick and order them,
 // mixing the core blocks and their own. Without settings: the core blocks of their menu, then their own.
 const okId = (x) => x && /^[a-z0-9][a-z0-9_-]{0,40}$/i.test(x.id);
@@ -878,7 +878,7 @@ function renderUpdate() {
   const u = data.update || {}, box = $('#updateBar'); box.hidden = !(u.behind || updating || updateMsg);
   if (box.hidden) return;
   const what = (u.incoming || []).slice(0, 3).join(' · ');
-  box.replaceChildren(h('div', { class: 'txt' }, h('b', {}, updating ? t('Updating…') : updateMsg || tn(u.behind, 'Brief update available ({n} new change)', 'Brief update available ({n} new changes)')),
+  box.replaceChildren(h('div', { class: 'txt' }, h('b', {}, updating ? t('Updating…') : updateMsg || tn(u.behind, 'OpenForeman update available ({n} new change)', 'OpenForeman update available ({n} new changes)')),
       h('span', {}, updating ? t('Backup, merge with your adaptations, then a trial run before restarting.') : updateMsg ? '' : u.local ? t('{what} — your adaptations will be kept', { what }) : what)),
     updating || updateMsg ? null : h('button', { class: 'pill primary sm', onclick: doUpdate }, t('Update')));
 }
@@ -886,7 +886,7 @@ async function doUpdate() {
   updating = true; renderUpdate(); let r;
   try { r = await api('/api/update', { method: 'POST' }); } catch (e) { r = { error: e.message }; }
   updating = false;
-  updateMsg = r.ok ? t('Brief updated. The page reloads once the service has restarted.') : r.needsAgent ? t('Cannot be done automatically: an agent is taking care of it (see the task "Update the Brief"). Nothing was broken.') : t('Update failed: {error}', { error: r.error || t('unknown error') });
+  updateMsg = r.ok ? t('OpenForeman updated. The page reloads once the service has restarted.') : r.needsAgent ? t('Cannot be done automatically: an agent is taking care of it (see the task "Update OpenForeman"). Nothing was broken.') : t('Update failed: {error}', { error: r.error || t('unknown error') });
   renderUpdate(); setTimeout(() => { updateMsg = ''; load(); }, r.ok ? 6000 : 15000);
 }
 async function renderUserView(id) {

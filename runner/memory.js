@@ -1,4 +1,4 @@
-// Memory of the Brief: what the system learns about the person from their corrections, and what every agent reads.
+// Memory of OpenForeman: what the system learns about the person from their corrections, and what every agent reads.
 //
 // 1. Signals (no model): every correction is noted in data/signals.jsonl. A message proposed then edited before sending,
 //    a rewritten prompt, a corrective follow-up given to an agent, a task typed by hand, a project or an urgency corrected,

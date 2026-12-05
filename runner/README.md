@@ -1,6 +1,6 @@
-# Brief
+# OpenForeman
 
-> Caveat: this file describes the original Brief in detail and is being rewritten for newcomers. Some details (scopes,
+> Caveat: this file describes the first version in detail and is being rewritten for newcomers. Some details (scopes,
 > hours, home-automation features) come from that first version. For the general picture, see `../README.md` and `../CLAUDE.md`.
 
 Overview with diagram (system 1 and system 2, data, costs): `../ARCHITECTURE.md`.
@@ -73,7 +73,7 @@ In the code, projects keep the technical name "projects" (`projects.js`, `tools/
   Command `node tools/project.js repos`, route `GET /api/repos`.
 - Creation, your choice:
   - One or several existing repositories: a `feature/<project>` branch and a working copy per repository in `~/Documents/chantiers/<project>/<repository>`.
-    The Brief copies `local.properties` and `.env*`, links `keystores` and `node_modules`, and fetches the submodules.
+    OpenForeman copies `local.properties` and `.env*`, links `keystores` and `node_modules`, and fetches the submodules.
   - A single repository in direct work, without a copy: for a tool that runs live, like the dashboard.
   - A new repository: `~/Documents/<name>`, `git init`, README and first commit, without GitHub.
 - First push: `node tools/project.js push <project>` (or the "Push" button, with a confirmation) pushes the branches.
@@ -104,7 +104,7 @@ Ideas taken from T3 Code (t3.codes) for tasks attached to a project.
 
 ## Memory and learnings (memory.js, sub-tab Agents → Learnings)
 
-The Brief learns what you expect from your corrections, and nothing changes without your approval.
+OpenForeman learns what you expect from your corrections, and nothing changes without your approval.
 - Signals (no model, `data/signals.jsonl`):
   - proposed Slack message sent as is or edited (`slack_sent` / `slack_edited`);
   - "To reply" answer sent as is or edited (`reply_sent` / `reply_edited`);
@@ -116,7 +116,7 @@ The Brief learns what you expect from your corrections, and nothing changes with
 - Reflection: every working day at 7 pm, only if there are new corrections, or with "Reflect now".
   Sonnet, no tools, ~$0.1. It proposes at most 4 changes, notified on the phone. You accept or refuse (with a reason, which it rereads).
 - Files:
-  - `memory/profile.md` and `tone.md` (root of the Brief): read by each agent;
+  - `memory/profile.md` and `tone.md` (root of OpenForeman): read by each agent;
   - `memory/triage.md`: read by "To reply" and the triage of fast entry;
   - `memory/playbooks/<sheet>.md`: one sheet per task type. Only one is given to an agent, chosen by the same Haiku call as the model; a follow-up keeps its sheet.
 - Hard caps, checked on acceptance:
@@ -137,7 +137,7 @@ The top bar replaces "New task". While typing, the local search is shown. Enter 
   - Transparent: the page shows only one result line ("Living room on", "Reminder Friday 9 am"). "Not this?" offers the other types; what the wrong request had created is undone. "Undo" when reversible.
   - Immediate results disappear after 12 s. A question stays until you close it (kept server side, `state.asksClosed`) or 30 min after its answer.
 - **Question**: direct answer, no task.
-  - The Mac first searches the Brief data (`search.js`): tasks and notes, agent answers, meetings, messages, brief of the day, projects, features, questions already asked.
+  - The Mac first searches OpenForeman data (`search.js`): tasks and notes, agent answers, meetings, messages, brief of the day, projects, features, questions already asked.
   - Only the excerpts that share real words with the question are given to a read-only Sonnet agent (`ASK_TOOLS`). It searches Granola, Slack, Gmail, Jira, calendar, Notion or Drive only if necessary.
   - You can chain (same conversation) or turn it into a task. Order of magnitude: 15 to 30 s, about $0.30.
 - **Agent**: a task is created with your sentence as prompt, and the agent starts right away. The task gets a clean title in parallel and is attached to a project by keywords.
@@ -156,7 +156,7 @@ The top bar replaces "New task". While typing, the local search is shown. Enter 
 
 ## Delete a task
 
-"Delete task" (bottom of the panel): duplicate, useless or no longer relevant. A Brief task goes to status `dropped`.
+"Delete task" (bottom of the panel): duplicate, useless or no longer relevant. The task goes to status `dropped`.
 It disappears from all views but stays in `tasks.json`, with the reason as a note. A home to-do is erased from the dashboard.
 The reason is noted for memory (`task_dropped`): it learns what should not have become a task.
 
@@ -176,8 +176,8 @@ message is to validate, or it failed. Nothing for an agent that simply finished 
 
 ## Installation
 
-`./install.sh` (once): launchd service `local.brief`, restarted at boot.
-Log: `data/server.log`. Stop: `launchctl bootout gui/$(id -u)/local.brief`.
+`./install.sh` (once): launchd service `local.openforeman`, restarted at boot.
+Log: `data/server.log`. Stop: `launchctl bootout gui/$(id -u)/local.openforeman`.
 
 ## Home screen app
 

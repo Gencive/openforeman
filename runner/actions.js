@@ -1,4 +1,4 @@
-// Personal actions: the server side of a feature the person adds to their Brief, kept in
+// Personal actions: the server side of a feature the person adds to their OpenForeman, kept in
 // BRIEF_HOME/actions/<name>.js (so never touched by an update). Each file exports:
 //   module.exports = { label: 'Close the ticket', async run(ctx, input) { … return { … }; } };
 // A view or a card calls it with ctx.act('<name>', { … }) → POST /api/act/<name>. No model is launched here.
