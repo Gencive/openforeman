@@ -85,7 +85,7 @@ function decide(id, decision, comment) {
   p.decidedAt = now(); writeJSON(PROPOSALS, all); return p;
 }
 function undo(file) {
-  const h = (read(HISTORY).split('\n').filter(Boolean).map((l) => JSON.parse(l))).filter((x) => x.file === file && !x.undone); const last = h[h.length - 1];
+  const h = (read(HISTORY).split('\n').filter(Boolean).map((l) => JSON.parse(l))).filter((x) => x.file === file && !x.undone && !x.undo); const last = h[h.length - 1];
   if (!last) throw new Error(t('Nothing to undo for this file'));
   const f = fileOf(file); if (read(f) !== (last.after.trim() ? last.after.trim() + '\n' : '')) throw new Error(t('The file changed since: cannot undo without overwriting'));
   if (last.before) fs.writeFileSync(f, last.before); else fs.rmSync(f, { force: true });
